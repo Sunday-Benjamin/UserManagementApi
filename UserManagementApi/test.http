@@ -1,0 +1,64 @@
+@baseUrl = http://localhost:5247
+@apiKey = local-dev-key
+@json = application/json
+
+###
+# Create a user
+POST {{baseUrl}}/users
+Content-Type: {{json}}
+X-Api-Key: {{apiKey}}
+
+{
+  "name": "Ada Lovelace",
+  "age": 36
+}
+
+###
+# Get all users
+GET {{baseUrl}}/users
+X-Api-Key: {{apiKey}}
+
+###
+# Get user by id (from previous Create)
+GET {{baseUrl}}/users/1
+X-Api-Key: {{apiKey}}
+
+###
+# Update user (PUT)
+PUT {{baseUrl}}/users/1
+Content-Type: {{json}}
+X-Api-Key: {{apiKey}}
+
+{
+  "name": "Ada Byron",
+  "age": 37
+}
+
+###
+# Delete user
+DELETE {{baseUrl}}/users/1
+X-Api-Key: {{apiKey}}
+
+###
+# Validation error example (missing name)
+POST {{baseUrl}}/users
+Content-Type: {{json}}
+X-Api-Key: {{apiKey}}
+
+{
+  "name": "   ",
+  "age": 30
+}
+
+###
+# Optional: quick rate limit check (send these rapidly)
+GET {{baseUrl}}/users
+X-Api-Key: {{apiKey}}
+
+GET {{baseUrl}}/users
+X-Api-Key: {{apiKey}}
+
+GET {{baseUrl}}/users
+X-Api-Key: {{apiKey}}
+
+
